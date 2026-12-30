@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "guiutils",
+  "version": "${version}",
+  "name": "GUI Utils",
+  "description": "Buttons for chests and your inventory: sort with one click, search for an item, take everything out or put everything in.",
+  "authors": [
+    "itzelyar"
+  ],
+  "contact": {
+    "homepage": "https://github.com/itzelyar/GUI-utils",
+    "sources": "https://github.com/itzelyar/GUI-utils"
+  },
+  "license": "MIT",
+  "icon": "assets/guiutils/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.guiutils.GuiUtils"
+    ],
+    "modmenu": [
+      "com.guiutils.MenuEntry"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "guiutils.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
