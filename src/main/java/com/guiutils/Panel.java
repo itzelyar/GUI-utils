@@ -43,6 +43,7 @@ public final class Panel {
     private static final String[] SORT = {"#######", ".......", "#####..", ".......", "###....", ".......", "#......"};
     private static final String[] TAKE = {"...g...", "...g...", ".ggggg.", "..ggg..", "...g...", ".......", "#######"};
     private static final String[] PUT = {"...b...", "..bbb..", ".bbbbb.", "...b...", "...b...", ".......", "#######"};
+    private static final String[] KITS = {"bb.rr.y", "bb.rr.y", ".......", "gg.oo.b", "gg.oo.b", ".......", "#######"};
     private static final Tooltip SEARCH = Tooltip.create(Component.translatable("guiutils.search.info"));
     private static Panel now;
 
@@ -102,6 +103,11 @@ public final class Panel {
         if (config.sort) {
             this.button("sort_bag", SORT, x, y, () -> this.sort(false));
             x -= 12;
+        }
+        if (this.menu instanceof InventoryMenu && PvpServers.kits(this.mc)) {
+            this.button("kits", KITS, corner.x + 6, config.sort ? y - 12 : y, () -> {
+                if (!Clicks.busy() && this.menu.getCarried().isEmpty()) this.mc.gui.setScreen(new KitScreen());
+            });
         }
         if (this.chest.isEmpty()) return;
         if (config.move) this.button("put", PUT, x, y, () -> this.put(this.mc.hasShiftDown(), this.mc.hasControlDown()));
