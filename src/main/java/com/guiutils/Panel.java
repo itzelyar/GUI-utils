@@ -80,6 +80,11 @@ public final class Panel {
             if (now == this) now = null;
         });
         ScreenKeyboardEvents.allowKeyPress(screen).register((s, event) -> !this.key(event));
+        ScreenMouseEvents.allowMouseRelease(screen).register((s, event) -> {
+            if (this.placed.stream().noneMatch(p -> p.y() < 0 && p.widget().isMouseOver(event.x(), event.y()))) return true;
+            s.setDragging(false); // Minecraft would throw what you hold, because this is outside of the window
+            return false;
+        });
         ScreenMouseEvents.beforeMouseClick(screen).register((s, event) -> {
             if (this.box != null && !this.box.isMouseOver(event.x(), event.y())) this.leaveBox();
         });
