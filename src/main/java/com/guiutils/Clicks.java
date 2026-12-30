@@ -14,6 +14,9 @@ final class Clicks {
         static Click shift(int slot) { return new Click(slot, 0, ContainerInput.QUICK_MOVE); }
     }
 
+    /** Says that the job has to wait for the server: it goes on in the next tick. */
+    static final Click WAIT = new Click(-1, 0, null);
+
     /** Looks at the slots as they are now and says what the next click is, or null when it is done. */
     interface Job { Click next(); }
 
@@ -46,6 +49,7 @@ final class Clicks {
                 job = null;
                 return;
             }
+            if (click == WAIT) return;
             mc.gameMode.handleContainerInput(menu.containerId, click.slot(), click.button(), click.input(), mc.player);
         }
     }

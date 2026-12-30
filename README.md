@@ -2,6 +2,8 @@
 
 A small Fabric mod for Minecraft 26.2 with buttons that make chests and your inventory easier.
 
+![Before, sorted, and a search for diamonds](pictures/sort-and-search.png)
+
 - **Sort**: one click sorts the chest or your inventory. Half stacks are put together. The key **R** does it too (for the side where your mouse is).
 - **Search**: type a name in a chest and the right items light up. It also finds enchantments, potions and items inside shulker boxes. **Ctrl + F** jumps to the search bar.
 - **Take everything out** and **put everything in**. Hold **Ctrl** for only the items that are already on the other side, and **Shift** to put your hotbar in too.
